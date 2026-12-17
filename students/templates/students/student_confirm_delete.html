@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Delete Student | Student Management{% endblock %}
+{% block extra_head %}
+    <style>
+        .confirmation-card {
+            border: 0;
+            border-radius: 1rem;
+            box-shadow: 0 0.5rem 1.5rem rgba(32, 54, 86, 0.08);
+        }
+    </style>
+{% endblock %}
+{% block content %}
+    <main class="container py-5">
+        <section class="confirmation-card card bg-white mx-auto" style="max-width: 600px;">
+            <div class="card-body p-4 p-md-5">
+                <p class="text-danger fw-semibold text-uppercase small mb-2">Confirm deletion</p>
+                <h1 class="h3 mb-3">Delete this student?</h1>
+                <p class="text-secondary">
+                    This will permanently delete <strong>{{ student.student_name }}</strong>
+                    (roll number {{ student.roll_number }}).
+                </p>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2 mt-4">
+                        <button class="btn btn-danger" type="submit">Yes, delete student</button>
+                        <a class="btn btn-outline-secondary" href="{% url 'student_list' %}">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+{% endblock %}
